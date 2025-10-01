@@ -1,0 +1,39 @@
+seed: 42
+data:
+  path: ./asia_10000.csv
+  train_frac: 0.8
+
+env:
+  k: 2
+  L: 4
+  T: 20
+
+score:
+  alpha: 1.0
+  beta: 0.05
+  Ns: 1000
+  gen_metric: mmd
+  alpha_dirichlet: 1.0
+  bic_per_sample: true
+
+gate:
+  budget_B: 5
+  episodes: 800
+  lambda_gate: 0.0
+  start_mode: hc
+  log_every: 50
+
+evaluation:
+  true_edges:
+    - [A, T]
+    - [S, L]
+    - [S, B]
+    - [T, E]
+    - [L, E]
+    - [E, X]
+    - [E, D]
+    - [B, D]
+
+outputs:
+  dir: ./Gateoutputs
+  gate_history: ./Gateoutputs/gate_history.csv

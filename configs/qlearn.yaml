@@ -1,0 +1,45 @@
+seed: 42
+data:
+  path: ./asia_10000.csv
+  train_frac: 0.8
+
+env:
+  k: 2
+  L: 4
+  T: 20
+  I_g: "1,3" # comma-separated string
+
+score:
+  alpha: 1.0
+  beta: 0.05
+  Ns: 1000
+  gen_metric: mmd # heldout_ll | mmd | js | combo
+  alpha_dirichlet: 1.0
+  bic_per_sample: true
+
+qlearn:
+  episodes: 10000
+  eps_start: 1.0
+  eps_end: 0.05
+  eps_decay: 0.995
+  gamma: 0.99
+  alpha_lr: 0.25
+  optimistic_q: 0.0
+  snapshot_every: 100
+  start_mode: hc
+  warm_start_best: true
+
+evaluation:
+  true_edges:
+    - [A, T]
+    - [S, L]
+    - [S, B]
+    - [T, E]
+    - [L, E]
+    - [E, X]
+    - [E, D]
+    - [B, D]
+
+outputs:
+  dir: ./Q_outputs
+  qlearn_history: ./Q_outputs/qlearn_history.csv
